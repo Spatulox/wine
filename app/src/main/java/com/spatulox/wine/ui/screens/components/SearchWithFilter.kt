@@ -184,19 +184,10 @@ fun SearchWithFilters(
                         }
 
                         "year" -> {
-                            // No year chosen yet: filter on the most recent available one
-                            LaunchedEffect(availableYears) {
-                                if (year == null) {
-                                    availableYears.lastOrNull()?.let { lastYear ->
-                                        year = lastYear
-                                        applyFilter(selectionFilter("year"))
-                                    }
-                                }
-                            }
-                            DateSelection(
-                                year = year,
-                                availableYears = availableYears,
-                                onYearChange = { lyear ->
+                            YearDropdownField(
+                                selectedYear = year,
+                                years = availableYears,
+                                onYearSelected = { lyear ->
                                     year = lyear
                                     applyFilter(selectionFilter("year"))
                                 },
